@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial scaffolding for 변기톤 오푸스 통계 dashboard.
 - Ultra-strict TypeScript config (`strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`).
-- Biome formatter/linter with `noExplicitAny` and `noNonNullAssertion` enforced.
+- Bun 1.5.0 frozen installs, native formatting and linting, and TypeScript 7.1.2 checks for application and build scripts.
 - Cloudflare Workers + R2 architecture.
 - CSV parser, loader, and aggregation utilities.
 - Responsive analytics UI (overview / keys / models / hourly).
