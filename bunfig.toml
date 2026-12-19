@@ -1,0 +1,13 @@
+[fmt]
+useTabs = true
+tabWidth = 3
+printWidth = 120
+sortImports = true
+
+[lint.rules]
+"no-unused-vars" = "error"
+"prefer-const" = "error"
+"typescript/consistent-type-imports" = "error"
+"typescript/no-explicit-any" = "error"
+"typescript/no-non-null-assertion" = "error"
+"typescript/ban-ts-comment" = "error"
