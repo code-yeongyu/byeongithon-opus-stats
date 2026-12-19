@@ -6,9 +6,10 @@
  * - data/*.csv를 dist/data/로 복사한다.
  */
 
-import { $ } from "bun";
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { resolve } from "node:path";
+
+import { $ } from "bun";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DIST = resolve(ROOT, "dist");

@@ -8,7 +8,7 @@
 - Pure LOC = 빈 줄, 주석, import 문, 닫는 괄호만 있는 줄을 제외한 실제 코드 줄
 - 250 LOC를 초과하는 파일은 즉시 분리한다
 - 분리는 책임 단위로 한다 (한 파일 = 한 명확한 책임)
-- 측정 도구: `scripts/check-loc.ts` (CI에서 강제)
+- 측정 도구: `scripts/check-loc-limit.sh` (CI에서 강제)
 
 ### 2. 타입 안전성
 - `any`, `as any`, `as unknown`, `@ts-ignore`, `@ts-expect-error` 전부 금지
@@ -34,10 +34,7 @@
 - 예상 가능한 실패는 Result 패턴 (1-2 호출 레벨)
 
 ## 도구 강제
-- `tsgo --noEmit` (CI)
-- `biome check .` (CI)
-- `scripts/check-loc.ts` (CI) — 모든 src/test 파일 250 LOC 이하 검증
-- `scripts/check-forbidden.ts` (CI) — `as any` 등 패턴 grep
+`bun run check`로 타입, 린트, 포맷, 250 LOC 제한을 검증한다.
 
 ## 예외 없음
 이 룰은 테스트 파일, 스크립트 파일, 일회용 코드에도 동일하게 적용된다.

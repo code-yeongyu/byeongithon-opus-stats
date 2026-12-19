@@ -54,27 +54,25 @@
 ## 🚀 빌드 & 실행
 
 ```bash
-# 의존성 설치
-pnpm install
+# Bun 1.5.0 + Node.js 22.19 이상 (Vitest, Wrangler)
+bun install --frozen-lockfile --ignore-scripts
 
 # 검증
-pnpm typecheck    # tsc --noEmit
-pnpm lint         # biome check
-pnpm lint:loc     # 250 LOC 룰 강제
-pnpm test         # 36 단위 테스트
-pnpm check        # 위 모두
+bun run check     # 타입 검사, 린트, 포맷 검사, 250 LOC 제한
+bun run test      # Vitest 단위 테스트
+bun run lint:fix  # 린트 자동 수정 및 포맷
 
 # 빌드
-pnpm build        # dist/
+bun run build        # dist/
 
 # 로컬 개발 (Wrangler)
-pnpm dev          # http://localhost:8787
+bun run dev          # http://localhost:8787
 
 # R2 업로드
-pnpm upload:r2
+bun run deploy:assets
 
 # 배포
-pnpm deploy
+bun run deploy
 ```
 
 ---
@@ -98,7 +96,7 @@ pnpm deploy
 │   │   └── render/      # 5개 섹션 렌더러
 │   └── worker/          # Cloudflare Worker
 ├── test/                # vitest 단위 테스트
-├── biome.json
+├── bunfig.toml
 ├── tsconfig.json
 ├── wrangler.toml
 └── package.json
@@ -109,7 +107,7 @@ pnpm deploy
 ## 🧪 품질 보증
 
 - **TypeScript 초엄격 모드**: `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` + `verbatimModuleSyntax`
-- **Biome 1.9.4**: `noExplicitAny`, `noNonNullAssertion`, `useImportType` 모두 error
+- **Bun 내장 린트·포맷**: 명시적 `any`와 `x!` 금지, 타입 전용 임포트와 `const` 사용, 미사용 변수·임포트 검사
 - **250 LOC 룰**: 모든 `.ts` 파일은 순수 LOC 250줄 미만 (`.omo/rules/typescript.md` 참조)
 - **TDD**: 36개 단위 테스트, 실제 CSV fixture 기반
 - **Lighthouse 100/100/100/100**: 성능 · 접근성 · 베스트 프랙티스 · SEO 모두 만점

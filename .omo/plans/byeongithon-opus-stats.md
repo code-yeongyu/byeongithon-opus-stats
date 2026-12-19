@@ -45,9 +45,9 @@
 - [x] CSV 데이터 4종 복사 (`data/total.csv`, `data/key_breakdown.csv`, `data/model_breakdown.csv`, `data/hourly.csv`)
 - [x] git 저장소 초기화 (main 브랜치)
 - [x] `.omo/rules/typescript.md` — 「모든 코드는 250 LOC를 넘을 수 없다」 룰
-- [x] `package.json` (Bun + pnpm 호환, 초엄격 TS 스크립트)
+- [x] `package.json` (Bun 1.5.0, 초엄격 TS 스크립트)
 - [x] `tsconfig.json` (strict 전체 + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`)
-- [x] `biome.json` (탭 들여쓰기 3폭, 120자, `noExplicitAny` error)
+- [x] `bunfig.toml` (탭 들여쓰기 3폭, 120자, `no-explicit-any` error)
 - [x] `wrangler.toml` (Workers + R2 바인딩 + 커스텀 도메인)
 - [x] `vitest.config.ts`
 - [x] `.gitignore` (`node_modules`, `dist`, `coverage`, `.wrangler`, `.DS_Store`)
@@ -122,7 +122,7 @@
 ## Phase 6 · QA & 최적화
 
 - [x] Vitest 모든 단위 테스트 통과 (36/36)
-- [x] Biome `check` 무경고 (17 files)
+- [x] `bun run lint` 무경고
 - [x] `tsc --noEmit` 무에러
 - [x] `scripts/check-loc-limit.sh` — 모든 `.ts` 파일 ≤ 250 LOC 확인
 - [x] Playwright 헤드리스 매뉴얼 QA (모바일 390px · 태블릿 768px · 데스크탑 1440px)
@@ -153,7 +153,7 @@
 
 ## 룰 준수 (전체 검증 완료)
 - ✅ 파일당 순수 LOC 250 이하 (`scripts/check-loc-limit.sh` 통과)
-- ✅ `as any`, `@ts-ignore`, `x!` 0건 (Biome 강제)
+- ✅ `as any`, `@ts-ignore`, `x!` 0건 (Bun 강제)
 - ✅ Zod로 외부 입력 검증 (CSV)
 - ✅ 모든 외부 fetch는 Zod 스키마 통과
 - ✅ 모든 switch는 exhaustive (`assertNever` 패턴 + default fallthrough)

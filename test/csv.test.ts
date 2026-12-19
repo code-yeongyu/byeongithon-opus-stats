@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { csvToObjects, parseCsv, parseCsvToObjects } from "../src/lib/csv.ts";
 
 describe("parseCsv", () => {
